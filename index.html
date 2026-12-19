@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="sw">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EXCELLENT SDA CHURCH MEMBERS</title>
+<style>
+:root{--navy:#12324a;--blue:#1d6385;--gold:#d6a84f;--bg:#f3f6f8;--ink:#20313d;--muted:#657782}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px system-ui,Arial;color:var(--ink)}
+header{background:linear-gradient(120deg,var(--navy),var(--blue));color:white;padding:22px 18px}
+header h1{font-size:clamp(20px,4vw,30px);margin:0 0 5px}header p{margin:0;color:#dceaf0}
+.wrap{max-width:1100px;margin:20px auto;padding:0 14px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+button,.tab{border:0;border-radius:9px;padding:10px 14px;background:var(--navy);color:white;font-weight:650;cursor:pointer}
+.tab{background:white;color:var(--navy);border:1px solid #d5e0e6}.tab.active{background:var(--navy);color:white}
+.card{background:white;border:1px solid #e0e8ed;border-radius:14px;padding:17px;margin-bottom:14px;box-shadow:0 3px 12px #17384a0b}
+h2{font-size:19px;margin:0 0 13px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+label{display:block;font-size:13px;color:var(--muted);margin-bottom:5px}input,select,textarea{width:100%;padding:11px;border:1px solid #cbd8df;border-radius:8px;font:inherit;background:white;color:var(--ink)}
+textarea{min-height:80px}form{display:grid;gap:12px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.secondary{background:#e8f0f4;color:var(--navy)}.danger{background:#9e3434}.gold{background:var(--gold);color:#172b38}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.stat{background:#edf4f7;border-radius:11px;padding:14px}.stat b{display:block;font-size:25px;color:var(--navy)}
+table{width:100%;border-collapse:collapse;min-width:600px}th,td{text-align:left;padding:10px;border-bottom:1px solid #e6edf0;font-size:13px}th{color:var(--muted)}
+.tablewrap{overflow:auto}.pill{display:inline-block;padding:4px 8px;border-radius:30px;background:#fff2d9;color:#765319;font-size:12px}.ok{background:#e1f3e8;color:#23613a}.muted{color:var(--muted);font-size:13px}.hidden{display:none!important}.notice{background:#fff7e6;border-left:4px solid var(--gold);padding:11px;border-radius:7px;font-size:13px;line-height:1.5}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
+@media(max-width:600px){header{padding:18px 14px}.card{padding:14px}}
+</style>
+</head>
+<body>
+<header><h1 id="brand">EXCELLENT SDA CHURCH MEMBERS</h1><p>Church Membership & Administration Portal</p></header>
+<div class="wrap">
+ <nav class="tabs" id="tabs">
+  <button class="tab active" data-page="register">Jisajili</button>
+  <button class="tab" data-page="admin">Admin</button>
+  <button class="tab" data-page="elders">Wazee wa Kanisa</button>
+  <button class="tab" data-page="deacons">Mashemasi</button>
+  <button class="tab" data-page="member">Mwanachama</button>
+ </nav>
+ <section id="register" class="page">
+  <div class="card"><h2>Usajili wa mwanachama</h2>
+   <div class="notice">Jaza taarifa zako. Kwa toleo hili la mwanzo, usajili utaingia kwenye orodha ya kusubiri idhini ya Admin. Usitumie taarifa nyeti za siri kwenye demo hii.</div>
+   <form id="regForm">
+    <div class="grid">
+     <div><label>Jina kamili *</label><input name="name" required maxlength="100"></div>
+     <div><label>Namba ya simu *</label><input name="phone" required inputmode="tel" maxlength="20"></div>
+     <div><label>Barua pepe (si lazima)</label><input name="email" type="email"></div>
+     <div><label>Jinsia</label><select name="gender"><option value="">Chagua</option><option>Mwanaume</option><option>Mwanamke</option><option>Sipendi kusema</option></select></div>
+     <div><label>Tarehe ya kuzaliwa</label><input name="dob" type="date"></div>
+     <div><label>Idara / huduma</label><input name="department" placeholder="Mfano: Vijana, Kwaya"></div>
+    </div>
+    <div><label>Anwani ya makazi (si lazima)</label><input name="address"></div>
+    <button class="gold" type="submit">Tuma usajili</button>
+   </form><p id="regMsg" class="muted" aria-live="polite"></p>
+  </div>
+ </section>
+ <section id="admin" class="page hidden">
+  <div class="card"><h2>Admin dashboard</h2><div class="notice"><b>Demo ya kuanzia:</b> hakuna login wala database ya mtandaoni bado. Taarifa zinahifadhiwa kwenye browser hii tu. Kabla ya matumizi halisi tutaongeza uthibitishaji salama na database ya pamoja.</div>
+   <div class="stats"><div class="stat"><b id="total">0</b>Wanachama wote</div><div class="stat"><b id="pending">0</b>Wanasubiri idhini</div><div class="stat"><b id="approved">0</b>Waliothibitishwa</div></div>
+  </div>
+  <div class="card"><h2>Orodha ya wanachama</h2><input id="search" placeholder="Tafuta kwa jina au simu..."><div class="tablewrap"><table><thead><tr><th>Jina</th><th>Simu</th><th>Idara</th><th>Hali</th><th>Vitendo</th></tr></thead><tbody id="members"></tbody></table></div></div>
+  <div class="card"><h2>Badili jina la mfumo</h2><div class="grid"><input id="newBrand" placeholder="Jina jipya la mfumo"><button id="saveBrand">Hifadhi jina</button></div></div>
+  <div class="card"><h2>Vipengele vya ziada</h2><p class="muted">Ongeza jina la idara au kipengele kitakachoonekana kwenye mipangilio ya demo.</p><div class="grid"><input id="featureName" placeholder="Mfano: Sabbath School"><button id="addFeature">Ongeza kipengele</button></div><ul id="featureList"></ul></div>
+  <div class="card"><h2>Ujumbe kwa wanachama</h2><label>Andika ujumbe</label><textarea id="message" placeholder="Andika tangazo la kanisa..."></textarea><button id="copyMessage">Nakili ujumbe</button><p class="muted">Kutuma SMS moja kwa moja bado hakujawashwa. Kitahitaji huduma ya SMS; tutabaki na njia ya bure tu.</p></div>
+ </section>
+ <section id="elders" class="page hidden"><div class="card"><h2>Portal ya Wazee wa Kanisa</h2><p>Katika toleo kamili, wazee wataona taarifa wanazoruhusiwa na kusimamia huduma zao. Kwa sasa hii ni sehemu ya muonekano wa awali.</p><div class="notice">Ufikiaji wa wazee utafunguliwa kwa akaunti maalumu baada ya kuweka mfumo salama wa login na majukumu.</div></div></section>
+ <section id="deacons" class="page hidden"><div class="card"><h2>Portal ya Mashemasi</h2><p>Sehemu ya kusimamia huduma za mashemasi na taarifa zinazoruhusiwa.</p><div class="notice">Ufikiaji wa mashemasi utafunguliwa kwa akaunti maalumu baada ya kuweka mfumo salama wa login na majukumu.</div></div></section>
+ <section id="member" class="page hidden"><div class="card"><h2>Portal ya Mwanachama</h2><p>Mwanachama ataweza kuona taarifa zake na kuomba marekebisho baada ya kuingia kwa akaunti yake.</p><div class="notice">Login ya mwanachama itaongezwa kwenye hatua ya backend. Usalama wa taarifa ni muhimu kuliko kuonyesha taarifa bila uthibitisho.</div></div></section>
+</div>
+<footer>EXCELLENT SDA CHURCH MEMBERS · Toleo la mwanzo la majaribio</footer>
+<script>
+const KEY='excellentSdaDemoMembersV1', CFG='excellentSdaDemoConfigV1';
+let members=JSON.parse(localStorage.getItem(KEY)||'[]');
+let config=JSON.parse(localStorage.getItem(CFG)||'{"brand":"EXCELLENT SDA CHURCH MEMBERS","features":["Membership","Church Elders","Deacons"]}');
+const $=id=>document.getElementById(id);
+function save(){localStorage.setItem(KEY,JSON.stringify(members));render()}
+function render(){
+ $('brand').textContent=config.brand;$('total').textContent=members.length;
+ $('pending').textContent=members.filter(x=>x.status==='Inasubiri').length;
+ $('approved').textContent=members.filter(x=>x.status==='Imeidhinishwa').length;
+ const q=$('search').value.toLowerCase();
+ $('members').innerHTML=members.filter(x=>(x.name+' '+x.phone).toLowerCase().includes(q)).map(x=>`<tr><td>${esc(x.name)}</td><td>${esc(x.phone)}</td><td>${esc(x.department||'-')}</td><td><span class="pill ${x.status==='Imeidhinishwa'?'ok':''}">${x.status}</span></td><td><button data-approve="${x.id}" class="gold">Idhinisha</button> <button data-delete="${x.id}" class="danger">Futa</button></td></tr>`).join('')||'<tr><td colspan="5">Hakuna wanachama bado.</td></tr>';
+ $('featureList').innerHTML=config.features.map(f=>'<li>'+esc(f)+'</li>').join('');
+}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('tabs').addEventListener('click',e=>{let b=e.target.closest('[data-page]');if(!b)return;document.querySelectorAll('.page').forEach(p=>p.classList.add('hidden'));$(b.dataset.page).classList.remove('hidden');document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t===b));render()});
+$('regForm').addEventListener('submit',e=>{e.preventDefault();let d=Object.fromEntries(new FormData(e.target));members.push({...d,id:Date.now(),status:'Inasubiri'});save();e.target.reset();$('regMsg').textContent='Usajili umehifadhiwa kwenye demo hii na unasubiri idhini ya Admin.'});
+$('members').addEventListener('click',e=>{let a=e.target.dataset.approve,del=e.target.dataset.delete;if(a){members=members.map(x=>x.id==a?{...x,status:'Imeidhinishwa'}:x);save()}if(del&&confirm('Una uhakika unataka kufuta rekodi hii?')){members=members.filter(x=>x.id!=del);save()}});
+$('search').addEventListener('input',render);
+$('saveBrand').onclick=()=>{let v=$('newBrand').value.trim();if(v){config.brand=v;localStorage.setItem(CFG,JSON.stringify(config));render();$('newBrand').value=''}};
+$('addFeature').onclick=()=>{let v=$('featureName').value.trim();if(v&&!config.features.includes(v)){config.features.push(v);localStorage.setItem(CFG,JSON.stringify(config));render();$('featureName').value=''}};
+$('copyMessage').onclick=async()=>{let v=$('message').value;if(!v)return;try{await navigator.clipboard.writeText(v);alert('Ujumbe umenakiliwa.')}catch{alert('Chagua na unakili ujumbe mwenyewe.')}};
+render();
+</script>
+</body></html>
