@@ -1,90 +1,191 @@
 <!doctype html>
 <html lang="sw">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>EXCELLENT SDA CHURCH MEMBERS</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{--navy:#12324a;--blue:#1d6385;--gold:#d6a84f;--bg:#f3f6f8;--ink:#20313d;--muted:#657782}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px system-ui,Arial;color:var(--ink)}
 header{background:linear-gradient(120deg,var(--navy),var(--blue));color:white;padding:22px 18px}
 header h1{font-size:clamp(20px,4vw,30px);margin:0 0 5px}header p{margin:0;color:#dceaf0}
-.wrap{max-width:1100px;margin:20px auto;padding:0 14px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
-button,.tab{border:0;border-radius:9px;padding:10px 14px;background:var(--navy);color:white;font-weight:650;cursor:pointer}
-.tab{background:white;color:var(--navy);border:1px solid #d5e0e6}.tab.active{background:var(--navy);color:white}
+.wrap{max-width:1100px;margin:20px auto;padding:0 14px}
 .card{background:white;border:1px solid #e0e8ed;border-radius:14px;padding:17px;margin-bottom:14px;box-shadow:0 3px 12px #17384a0b}
 h2{font-size:19px;margin:0 0 13px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
-label{display:block;font-size:13px;color:var(--muted);margin-bottom:5px}input,select,textarea{width:100%;padding:11px;border:1px solid #cbd8df;border-radius:8px;font:inherit;background:white;color:var(--ink)}
-textarea{min-height:80px}form{display:grid;gap:12px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.secondary{background:#e8f0f4;color:var(--navy)}.danger{background:#9e3434}.gold{background:var(--gold);color:#172b38}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.stat{background:#edf4f7;border-radius:11px;padding:14px}.stat b{display:block;font-size:25px;color:var(--navy)}
-table{width:100%;border-collapse:collapse;min-width:600px}th,td{text-align:left;padding:10px;border-bottom:1px solid #e6edf0;font-size:13px}th{color:var(--muted)}
-.tablewrap{overflow:auto}.pill{display:inline-block;padding:4px 8px;border-radius:30px;background:#fff2d9;color:#765319;font-size:12px}.ok{background:#e1f3e8;color:#23613a}.muted{color:var(--muted);font-size:13px}.hidden{display:none!important}.notice{background:#fff7e6;border-left:4px solid var(--gold);padding:11px;border-radius:7px;font-size:13px;line-height:1.5}
-footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
+label{display:block;font-size:13px;color:var(--muted);margin-bottom:5px}
+input{width:100%;padding:11px;border:1px solid #cbd8df;border-radius:8px;font:inherit;background:white;color:var(--ink)}
+form{display:grid;gap:12px}button{border:0;border-radius:9px;padding:10px 14px;background:var(--navy);color:white;font-weight:650;cursor:pointer}
+.gold{background:var(--gold);color:#172b38}.danger{background:#9e3434}.secondary{background:#e8f0f4;color:var(--navy)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}.tab{background:white;color:var(--navy);border:1px solid #d5e0e6}.tab.active{background:var(--navy);color:white}
+.hidden{display:none!important}.notice{background:#fff7e6;border-left:4px solid var(--gold);padding:11px;border-radius:7px;font-size:13px;line-height:1.5}
+.muted{color:var(--muted);font-size:13px}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.stat{background:#edf4f7;border-radius:11px;padding:14px}.stat b{display:block;font-size:25px;color:var(--navy)}
+.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:580px}th,td{text-align:left;padding:10px;border-bottom:1px solid #e6edf0;font-size:13px}
+th{color:var(--muted)}.pill{display:inline-block;padding:4px 8px;border-radius:30px;background:#fff2d9;color:#765319;font-size:12px}
+.ok{background:#e1f3e8;color:#23613a}footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
 @media(max-width:600px){header{padding:18px 14px}.card{padding:14px}}
 </style>
 </head>
 <body>
 <header><h1 id="brand">EXCELLENT SDA CHURCH MEMBERS</h1><p>Church Membership & Administration Portal</p></header>
 <div class="wrap">
- <nav class="tabs" id="tabs">
-  <button class="tab active" data-page="register">Jisajili</button>
-  <button class="tab" data-page="admin">Admin</button>
-  <button class="tab" data-page="elders">Wazee wa Kanisa</button>
-  <button class="tab" data-page="deacons">Mashemasi</button>
-  <button class="tab" data-page="member">Mwanachama</button>
- </nav>
- <section id="register" class="page">
-  <div class="card"><h2>Usajili wa mwanachama</h2>
-   <div class="notice">Jaza taarifa zako. Kwa toleo hili la mwanzo, usajili utaingia kwenye orodha ya kusubiri idhini ya Admin. Usitumie taarifa nyeti za siri kwenye demo hii.</div>
-   <form id="regForm">
-    <div class="grid">
-     <div><label>Jina kamili *</label><input name="name" required maxlength="100"></div>
-     <div><label>Namba ya simu *</label><input name="phone" required inputmode="tel" maxlength="20"></div>
-     <div><label>Barua pepe (si lazima)</label><input name="email" type="email"></div>
-     <div><label>Jinsia</label><select name="gender"><option value="">Chagua</option><option>Mwanaume</option><option>Mwanamke</option><option>Sipendi kusema</option></select></div>
-     <div><label>Tarehe ya kuzaliwa</label><input name="dob" type="date"></div>
-     <div><label>Idara / huduma</label><input name="department" placeholder="Mfano: Vijana, Kwaya"></div>
-    </div>
-    <div><label>Anwani ya makazi (si lazima)</label><input name="address"></div>
-    <button class="gold" type="submit">Tuma usajili</button>
-   </form><p id="regMsg" class="muted" aria-live="polite"></p>
-  </div>
- </section>
- <section id="admin" class="page hidden">
-  <div class="card"><h2>Admin dashboard</h2><div class="notice"><b>Demo ya kuanzia:</b> hakuna login wala database ya mtandaoni bado. Taarifa zinahifadhiwa kwenye browser hii tu. Kabla ya matumizi halisi tutaongeza uthibitishaji salama na database ya pamoja.</div>
-   <div class="stats"><div class="stat"><b id="total">0</b>Wanachama wote</div><div class="stat"><b id="pending">0</b>Wanasubiri idhini</div><div class="stat"><b id="approved">0</b>Waliothibitishwa</div></div>
-  </div>
-  <div class="card"><h2>Orodha ya wanachama</h2><input id="search" placeholder="Tafuta kwa jina au simu..."><div class="tablewrap"><table><thead><tr><th>Jina</th><th>Simu</th><th>Idara</th><th>Hali</th><th>Vitendo</th></tr></thead><tbody id="members"></tbody></table></div></div>
-  <div class="card"><h2>Badili jina la mfumo</h2><div class="grid"><input id="newBrand" placeholder="Jina jipya la mfumo"><button id="saveBrand">Hifadhi jina</button></div></div>
-  <div class="card"><h2>Vipengele vya ziada</h2><p class="muted">Ongeza jina la idara au kipengele kitakachoonekana kwenye mipangilio ya demo.</p><div class="grid"><input id="featureName" placeholder="Mfano: Sabbath School"><button id="addFeature">Ongeza kipengele</button></div><ul id="featureList"></ul></div>
-  <div class="card"><h2>Ujumbe kwa wanachama</h2><label>Andika ujumbe</label><textarea id="message" placeholder="Andika tangazo la kanisa..."></textarea><button id="copyMessage">Nakili ujumbe</button><p class="muted">Kutuma SMS moja kwa moja bado hakujawashwa. Kitahitaji huduma ya SMS; tutabaki na njia ya bure tu.</p></div>
- </section>
- <section id="elders" class="page hidden"><div class="card"><h2>Portal ya Wazee wa Kanisa</h2><p>Katika toleo kamili, wazee wataona taarifa wanazoruhusiwa na kusimamia huduma zao. Kwa sasa hii ni sehemu ya muonekano wa awali.</p><div class="notice">Ufikiaji wa wazee utafunguliwa kwa akaunti maalumu baada ya kuweka mfumo salama wa login na majukumu.</div></div></section>
- <section id="deacons" class="page hidden"><div class="card"><h2>Portal ya Mashemasi</h2><p>Sehemu ya kusimamia huduma za mashemasi na taarifa zinazoruhusiwa.</p><div class="notice">Ufikiaji wa mashemasi utafunguliwa kwa akaunti maalumu baada ya kuweka mfumo salama wa login na majukumu.</div></div></section>
- <section id="member" class="page hidden"><div class="card"><h2>Portal ya Mwanachama</h2><p>Mwanachama ataweza kuona taarifa zake na kuomba marekebisho baada ya kuingia kwa akaunti yake.</p><div class="notice">Login ya mwanachama itaongezwa kwenye hatua ya backend. Usalama wa taarifa ni muhimu kuliko kuonyesha taarifa bila uthibitisho.</div></div></section>
+<section id="authArea" class="card">
+<h2>Ingia au jisajili</h2>
+<div class="notice">Mwanachama mpya atasubiri idhini ya Admin. Tumia email na password yako binafsi.</div>
+<form id="authForm">
+<div><label>Jina kamili (kwa usajili)</label><input id="fullName" maxlength="100" placeholder="Jina lako kamili"></div>
+<div><label>Barua pepe</label><input id="email" type="email" required placeholder="mfano@email.com"></div>
+<div><label>Namba ya simu (kwa usajili)</label><input id="phone" maxlength="20" placeholder="Namba ya simu"></div>
+<div><label>Password</label><input id="password" type="password" minlength="6" required placeholder="Angalau herufi/namba 6"></div>
+<div class="actions"><button type="submit">Ingia</button><button type="button" class="gold" id="signupBtn">Jisajili</button></div>
+</form>
+<button type="button" class="secondary" id="resetBtn">Umesahau password?</button>
+<p id="authMsg" class="muted" aria-live="polite"></p>
+</section>
+<section id="appArea" class="hidden">
+<div class="card"><div class="grid"><div><b id="welcome"></b><p class="muted" id="roleText"></p></div><div><button id="logoutBtn" class="danger">Toka kwenye akaunti</button></div></div></div>
+<nav class="tabs" id="tabs">
+<button class="tab active" data-page="home">Nyumbani</button>
+<button class="tab hidden" data-page="admin">Admin</button>
+<button class="tab hidden" data-page="elders">Wazee</button>
+<button class="tab hidden" data-page="deacons">Mashemasi</button>
+<button class="tab hidden" data-page="member">Mwanachama</button>
+</nav>
+<section id="home" class="page"><div class="card"><h2>Karibu kwenye mfumo wa kanisa</h2><p id="homeText">Taarifa zako zinalindwa kwa akaunti yako.</p></div></section>
+<section id="admin" class="page hidden">
+<div class="card"><h2>Admin dashboard</h2><div class="stats"><div class="stat"><b id="total">0</b>Wanachama wote</div><div class="stat"><b id="pending">0</b>Wanasubiri idhini</div><div class="stat"><b id="approved">0</b>Waliothibitishwa</div></div></div>
+<div class="card"><h2>Orodha ya wanachama</h2><input id="search" placeholder="Tafuta kwa jina au simu..."><div class="tablewrap"><table><thead><tr><th>Jina</th><th>Simu</th><th>Email</th><th>Hali</th><th>Vitendo</th></tr></thead><tbody id="members"></tbody></table></div><p id="adminMsg" class="muted"></p></div>
+<div class="card"><h2>Badili jina la mfumo</h2><div class="grid"><input id="newBrand" placeholder="Jina jipya la mfumo"><button id="saveBrand">Hifadhi jina</button></div><p class="muted">Mabadiliko haya ni ya ukurasa huu tu kwa sasa.</p></div>
+</section>
+<section id="elders" class="page hidden"><div class="card"><h2>Portal ya Wazee wa Kanisa</h2><div class="tablewrap"><table><thead><tr><th>Jina</th><th>Simu</th><th>Email</th><th>Hali</th></tr></thead><tbody id="elderMembers"></tbody></table></div></div></section>
+<section id="deacons" class="page hidden"><div class="card"><h2>Portal ya Mashemasi</h2><div class="tablewrap"><table><thead><tr><th>Jina</th><th>Simu</th><th>Email</th><th>Hali</th></tr></thead><tbody id="deaconMembers"></tbody></table></div></div></section>
+<section id="member" class="page hidden"><div class="card"><h2>Taarifa zangu</h2><div id="myDetails"></div></div></section>
+</section>
 </div>
-<footer>EXCELLENT SDA CHURCH MEMBERS · Toleo la mwanzo la majaribio</footer>
+<footer>EXCELLENT SDA CHURCH MEMBERS</footer>
 <script>
-const KEY='excellentSdaDemoMembersV1', CFG='excellentSdaDemoConfigV1';
-let members=JSON.parse(localStorage.getItem(KEY)||'[]');
-let config=JSON.parse(localStorage.getItem(CFG)||'{"brand":"EXCELLENT SDA CHURCH MEMBERS","features":["Membership","Church Elders","Deacons"]}');
-const $=id=>document.getElementById(id);
-function save(){localStorage.setItem(KEY,JSON.stringify(members));render()}
-function render(){
- $('brand').textContent=config.brand;$('total').textContent=members.length;
- $('pending').textContent=members.filter(x=>x.status==='Inasubiri').length;
- $('approved').textContent=members.filter(x=>x.status==='Imeidhinishwa').length;
- const q=$('search').value.toLowerCase();
- $('members').innerHTML=members.filter(x=>(x.name+' '+x.phone).toLowerCase().includes(q)).map(x=>`<tr><td>${esc(x.name)}</td><td>${esc(x.phone)}</td><td>${esc(x.department||'-')}</td><td><span class="pill ${x.status==='Imeidhinishwa'?'ok':''}">${x.status}</span></td><td><button data-approve="${x.id}" class="gold">Idhinisha</button> <button data-delete="${x.id}" class="danger">Futa</button></td></tr>`).join('')||'<tr><td colspan="5">Hakuna wanachama bado.</td></tr>';
- $('featureList').innerHTML=config.features.map(f=>'<li>'+esc(f)+'</li>').join('');
+// Weka Project URL na Publishable key za Supabase hapa.
+// Usitumie Secret key, service_role key au database password.
+const SUPABASE_URL = "https://vdshmttfvyegkpmsjyac.supabase.co";
+const SUPABASE_KEY = "sb_publishable__ESiJgUTcVyLWLbX3v8tPA_oOOOzmnv";
+
+const $ = id => document.getElementById(id);
+let db, currentUser=null, currentRole="member", allMembers=[];
+
+function msg(id,text){$(id).textContent=text}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function statusName(s){return s==="approved"?"Imeidhinishwa":s==="rejected"?"Imekataliwa":"Inasubiri"}
+
+function init(){
+ if(!window.supabase){msg("authMsg","Imeshindikana kupakia Supabase. Hakikisha intaneti ipo kisha fungua tena.");return}
+ if(SUPABASE_URL.includes("WEKA_")||SUPABASE_KEY.includes("WEKA_")){
+  msg("authMsg","Kwanza weka Project URL na Publishable key za Supabase kwenye code.");
+  return;
+ }
+ db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+ db.auth.getSession().then(({data,error})=>{
+  if(error){msg("authMsg",error.message);return}
+  if(data.session) loadApp(data.session.user);
+ });
 }
-function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-$('tabs').addEventListener('click',e=>{let b=e.target.closest('[data-page]');if(!b)return;document.querySelectorAll('.page').forEach(p=>p.classList.add('hidden'));$(b.dataset.page).classList.remove('hidden');document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t===b));render()});
-$('regForm').addEventListener('submit',e=>{e.preventDefault();let d=Object.fromEntries(new FormData(e.target));members.push({...d,id:Date.now(),status:'Inasubiri'});save();e.target.reset();$('regMsg').textContent='Usajili umehifadhiwa kwenye demo hii na unasubiri idhini ya Admin.'});
-$('members').addEventListener('click',e=>{let a=e.target.dataset.approve,del=e.target.dataset.delete;if(a){members=members.map(x=>x.id==a?{...x,status:'Imeidhinishwa'}:x);save()}if(del&&confirm('Una uhakika unataka kufuta rekodi hii?')){members=members.filter(x=>x.id!=del);save()}});
-$('search').addEventListener('input',render);
-$('saveBrand').onclick=()=>{let v=$('newBrand').value.trim();if(v){config.brand=v;localStorage.setItem(CFG,JSON.stringify(config));render();$('newBrand').value=''}};
-$('addFeature').onclick=()=>{let v=$('featureName').value.trim();if(v&&!config.features.includes(v)){config.features.push(v);localStorage.setItem(CFG,JSON.stringify(config));render();$('featureName').value=''}};
-$('copyMessage').onclick=async()=>{let v=$('message').value;if(!v)return;try{await navigator.clipboard.writeText(v);alert('Ujumbe umenakiliwa.')}catch{alert('Chagua na unakili ujumbe mwenyewe.')}};
-render();
+
+async function signup(){
+ const name=$("fullName").value.trim(),email=$("email").value.trim(),phone=$("phone").value.trim(),password=$("password").value;
+ if(!name||!email||!phone||!password){msg("authMsg","Jaza jina, email, simu na password.");return}
+ if(password.length<6){msg("authMsg","Password iwe na angalau herufi/namba 6.");return}
+ msg("authMsg","Tunasajili akaunti yako...");
+ const {data,error}=await db.auth.signUp({email,password,options:{data:{full_name:name,phone}}});
+ if(error){msg("authMsg",error.message);return}
+ if(data.session){await loadApp(data.session.user)}
+ else{msg("authMsg","Akaunti imetengenezwa. Angalia email yako uthibitishe akaunti, kisha ingia.")}
+}
+
+async function login(){
+ const email=$("email").value.trim(),password=$("password").value;
+ if(!email||!password){msg("authMsg","Weka email na password.");return}
+ msg("authMsg","Tunaingia...");
+ const {data,error}=await db.auth.signInWithPassword({email,password});
+ if(error){msg("authMsg",error.message);return}
+ await loadApp(data.user);
+}
+
+async function loadApp(user){
+ currentUser=user;msg("authMsg","Tunafungua akaunti...");
+ const {data:profile,error}=await db.from("profiles").select("*").eq("id",user.id).single();
+ if(error){msg("authMsg","Imeshindikana kupata taarifa za akaunti: "+error.message);return}
+ currentRole=profile.role||"member";
+ if(currentRole==="member"){
+  const {data:existing,error:readError}=await db.from("members").select("id").eq("user_id",user.id).maybeSingle();
+  if(readError){msg("authMsg","Tatizo la kusoma usajili: "+readError.message);return}
+  if(!existing){
+   const {error:insertError}=await db.from("members").insert({user_id:user.id,full_name:profile.full_name||user.user_metadata?.full_name||"Mwanachama",phone:user.user_metadata?.phone||"",email:user.email,status:"pending"});
+   if(insertError){msg("authMsg","Tatizo la kuhifadhi usajili: "+insertError.message);return}
+  }
+ }
+ $("authArea").classList.add("hidden");$("appArea").classList.remove("hidden");
+ $("welcome").textContent="Karibu, "+(profile.full_name||user.email);
+ $("roleText").textContent="Aina ya akaunti: "+currentRole;
+ document.querySelectorAll("[data-page]").forEach(b=>b.classList.add("hidden"));
+ document.querySelector('[data-page="home"]').classList.remove("hidden");
+ if(currentRole==="admin"){document.querySelector('[data-page="admin"]').classList.remove("hidden");await loadMembers()}
+ else if(currentRole==="elder"){document.querySelector('[data-page="elders"]').classList.remove("hidden");await loadStaff("elderMembers")}
+ else if(currentRole==="deacon"){document.querySelector('[data-page="deacons"]').classList.remove("hidden");await loadStaff("deaconMembers")}
+ else{document.querySelector('[data-page="member"]').classList.remove("hidden");await loadMyDetails()}
+ $("homeText").textContent="Umeingia kama "+currentRole+". Tumia sehemu yako ya mfumo.";
+}
+
+async function loadMembers(){
+ const {data,error}=await db.from("members").select("*").order("created_at",{ascending:false});
+ if(error){msg("adminMsg","Imeshindikana kupakia wanachama: "+error.message);return}
+ allMembers=data||[];
+ $("total").textContent=allMembers.length;
+ $("pending").textContent=allMembers.filter(x=>x.status==="pending").length;
+ $("approved").textContent=allMembers.filter(x=>x.status==="approved").length;
+ renderMembers();
+}
+function renderMembers(){
+ const q=$("search").value.toLowerCase();
+ const list=allMembers.filter(x=>(x.full_name+" "+x.phone+" "+x.email).toLowerCase().includes(q));
+ $("members").innerHTML=list.map(x=>`<tr><td>${esc(x.full_name)}</td><td>${esc(x.phone)}</td><td>${esc(x.email)}</td><td><span class="pill ${x.status==="approved"?"ok":""}">${statusName(x.status)}</span></td><td>${x.status==="approved"?"":`<button class="gold" data-approve="${esc(x.id)}">Idhinisha</button>`} <button class="danger" data-delete="${esc(x.id)}">Futa</button></td></tr>`).join("")||'<tr><td colspan="5">Hakuna wanachama.</td></tr>';
+}
+async function loadStaff(target){
+ const {data,error}=await db.from("members").select("*").order("created_at",{ascending:false});
+ if(error){$(target).innerHTML="<tr><td colspan='4'>Imeshindikana kupakia taarifa.</td></tr>";return}
+ $(target).innerHTML=(data||[]).map(x=>`<tr><td>${esc(x.full_name)}</td><td>${esc(x.phone)}</td><td>${esc(x.email)}</td><td>${statusName(x.status)}</td></tr>`).join("")||'<tr><td colspan="4">Hakuna wanachama.</td></tr>';
+}
+async function loadMyDetails(){
+ const {data,error}=await db.from("members").select("*").eq("user_id",currentUser.id).maybeSingle();
+ if(error){$("myDetails").textContent=error.message;return}
+ if(!data){$("myDetails").textContent="Taarifa zako bado hazijapatikana.";return}
+ $("myDetails").innerHTML=`<p><b>Jina:</b> ${esc(data.full_name)}</p><p><b>Simu:</b> ${esc(data.phone)}</p><p><b>Email:</b> ${esc(data.email)}</p><p><b>Hali ya usajili:</b> <span class="pill ${data.status==="approved"?"ok":""}">${statusName(data.status)}</span></p>`;
+}
+async function approveMember(id){
+ const {error}=await db.from("members").update({status:"approved"}).eq("id",id);
+ if(error){msg("adminMsg",error.message);return}
+ msg("adminMsg","Mwanachama ameidhinishwa.");await loadMembers();
+}
+async function deleteMember(id){
+ if(!confirm("Una uhakika unataka kufuta rekodi hii?"))return;
+ const {error}=await db.from("members").delete().eq("id",id);
+ if(error){msg("adminMsg",error.message);return}
+ msg("adminMsg","Rekodi imefutwa.");await loadMembers();
+}
+
+$("authForm").addEventListener("submit",e=>{e.preventDefault();if(db)login();else msg("authMsg","Weka kwanza Supabase URL na Publishable key kwenye code.")});
+$("signupBtn").onclick=()=>{if(db)signup();else msg("authMsg","Weka kwanza Supabase URL na Publishable key kwenye code.")};
+$("resetBtn").onclick=async()=>{
+ if(!db){msg("authMsg","Weka kwanza Supabase URL na Publishable key.");return}
+ const email=$("email").value.trim();if(!email){msg("authMsg","Weka email yako kwanza.");return}
+ const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});
+ msg("authMsg",error?error.message:"Angalia email yako kwa maelekezo ya kubadili password.");
+};
+$("logoutBtn").onclick=async()=>{await db.auth.signOut();currentUser=null;$("appArea").classList.add("hidden");$("authArea").classList.remove("hidden");msg("authMsg","Umetoka kwenye akaunti.")};
+$("tabs").addEventListener("click",e=>{const b=e.target.closest("[data-page]");if(!b)return;document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));$(b.dataset.page).classList.remove("hidden");document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("active",t===b))});
+$("members").addEventListener("click",e=>{if(e.target.dataset.approve)approveMember(e.target.dataset.approve);if(e.target.dataset.delete)deleteMember(e.target.dataset.delete)});
+$("search").addEventListener("input",renderMembers);
+$("saveBrand").onclick=()=>{const v=$("newBrand").value.trim();if(v){$("brand").textContent=v;document.title=v;msg("adminMsg","Jina limebadilika kwenye ukurasa huu tu kwa sasa.")}};
+init();
 </script>
-</body></html>
+</body>
+</html>
