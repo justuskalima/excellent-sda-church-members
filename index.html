@@ -25,170 +25,24 @@ form{display:grid;gap:14px}button{border:0;border-radius:9px;padding:11px 16px;b
 th{color:var(--muted)}.pill{display:inline-block;padding:4px 8px;border-radius:30px;background:#fff2d9;color:#765319;font-size:12px}
 .ok{background:#e1f3e8;color:#23613a}footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
 @media(max-width:600px){header{padding:18px 14px}.card{padding:14px}.actions{grid-template-columns:1fr}.password-wrap{gap:6px}.show-pass{padding:10px 12px}}
+
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#07152b;color:white;padding:12px max(16px,calc((100% - 1100px)/2));position:relative;z-index:5}.brandline{display:flex;align-items:center;gap:10px}.brand-mark{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#0b65e5,#7bd8ff);font-size:22px}.topbar h1{font-size:clamp(15px,3vw,21px);margin:0}.topbar p{font-size:10px;letter-spacing:2px;margin:3px 0 0;color:#b9d7ff}.menu-holder{position:relative}.menu-btn{font-size:28px;line-height:1;background:#122c52;border:1px solid #34547f;padding:5px 13px}.portal-menu{position:absolute;right:0;top:48px;min-width:225px;background:white;border:1px solid #d9e3ed;border-radius:12px;padding:7px;box-shadow:0 12px 32px #06152b35}.portal-menu button{display:block;width:100%;text-align:left;background:white;color:#102b4d;padding:12px;border-radius:8px}.portal-menu button:hover{background:#edf4ff}.auth-shell{max-width:900px;margin:22px auto}.welcome-hero{height:330px;border-radius:20px;overflow:hidden;position:relative;background:#07152b}.church-photo{width:100%;height:100%;object-fit:cover}.hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,#06152bd9,#06152b55 65%,#06152b22)}.hero-copy{position:absolute;inset:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:24px;color:white}.church-logo{width:118px;height:135px;object-fit:contain;object-position:center;border-radius:12px;filter:drop-shadow(0 5px 18px #001b52)}.hero-copy h2{font-size:clamp(22px,5vw,38px);margin:4px 0}.hero-copy p{margin:3px 0}.eyebrow{font-size:11px;letter-spacing:2px;font-weight:800;color:#9bc9ff}.auth-card{max-width:560px;margin:-28px auto 0;position:relative;border-radius:18px;padding:22px;box-shadow:0 15px 38px #102c4b20}.auth-heading{text-align:center}.auth-heading h2{font-size:23px;margin:6px 0}.auth-heading p{color:var(--muted);margin:0 0 14px}.auth-card form{margin-top:15px}.auth-card button[type=submit],.auth-card .gold{letter-spacing:.4px}.auth-secondary{background:transparent;border:0;color:#1d6385}.hidden{display:none!important}
+@media(max-width:600px){.welcome-hero{height:285px}.hero-copy{padding:17px}.church-logo{width:92px;height:105px}.auth-card{margin:-18px 8px 0;padding:17px}.topbar{padding:11px 14px}}
+
 </style>
 </head>
 <body>
-<header><h1 id="brand">EXCELLENT SDA CHURCH MEMBERS</h1><p>Church Membership & Administration Portal</p></header>
+<header class="topbar">
+ <div class="brandline"><span class="brand-mark">✦</span><div><h1 id="brand">EXCELLENT SDA CHURCH</h1><p>MEMBERS MANAGEMENT SYSTEM</p></div></div>
+ <div class="menu-holder"><button type="button" id="portalMenuBtn" class="menu-btn" aria-label="Fungua menyu ya portals" aria-expanded="false">⋮</button>
+  <div id="portalMenu" class="portal-menu hidden">
+   <button type="button" data-portal="admin">Admin Login</button>
+   <button type="button" data-portal="elder">Wazee wa Kanisa Login</button>
+   <button type="button" data-portal="deacon">Mashemasi Login</button>
+  </div>
+ </div>
+</header>
 <div class="wrap">
-<section id="authArea" class="card">
-<h2>Ingia au jisajili</h2>
-<div class="notice">Mwanachama mpya atasubiri idhini ya Admin. Tumia email na password yako binafsi.</div>
-<form id="authForm">
-<div><label>Jina kamili (kwa usajili)</label><input id="fullName" maxlength="100" placeholder="Jina lako kamili"></div>
-<div><label>Barua pepe</label><input id="email" type="email" required placeholder="mfano@email.com"></div>
-<div><label>Namba ya simu (kwa usajili)</label><input id="phone" maxlength="20" placeholder="Namba ya simu"></div>
-<div><label>Nafasi unayoomba</label><select id="requestedRole"><option value="member">Mwanachama</option><option value="elder">Mzee wa Kanisa</option><option value="deacon">Shemasi</option></select><p class="muted">Nafasi hii itahitaji kuthibitishwa na Admin kabla ya kufunguliwa portal yake.</p></div>
-<div><label for="password">Password</label><div class="password-wrap"><input id="password" type="password" minlength="6" required autocomplete="current-password" placeholder="Angalau herufi/namba 6"><button type="button" class="show-pass" id="showPasswordBtn" aria-controls="password" aria-pressed="false">Show</button></div></div>
-<div class="actions"><button type="submit">Ingia</button><button type="button" class="gold" id="signupBtn">Jisajili</button></div>
-</form>
-<button type="button" class="secondary auth-secondary" id="resetBtn">Umesahau password?</button>
-<p id="authMsg" class="muted" aria-live="polite"></p>
-</section>
-<section id="appArea" class="hidden">
-<div class="card"><div class="grid"><div><b id="welcome"></b><p class="muted" id="roleText"></p></div><div><button id="logoutBtn" class="danger">Toka kwenye akaunti</button></div></div></div>
-<nav class="tabs" id="tabs">
-<button class="tab active" data-page="home">Nyumbani</button>
-<button class="tab hidden" data-page="admin">Admin</button>
-<button class="tab hidden" data-page="elders">Wazee</button>
-<button class="tab hidden" data-page="deacons">Mashemasi</button>
-<button class="tab hidden" data-page="member">Mwanachama</button>
-</nav>
-<section id="home" class="page"><div class="card"><h2>Karibu kwenye mfumo wa kanisa</h2><p id="homeText">Taarifa zako zinalindwa kwa akaunti yako.</p></div></section>
-<section id="admin" class="page hidden">
-<div class="card"><h2>Admin dashboard</h2><div class="stats"><div class="stat"><b id="total">0</b>Wanachama wote</div><div class="stat"><b id="pending">0</b>Wanasubiri idhini</div><div class="stat"><b id="approved">0</b>Waliothibitishwa</div></div></div>
-<div class="card"><h2>Orodha ya wanachama</h2><input id="search" placeholder="Tafuta kwa jina au simu..."><div class="tablewrap"><table><thead><tr><th>Jina</th><th>Simu</th><th>Email</th><th>Nafasi iliyoombwa</th><th>Hali</th><th>Vitendo</th></tr></thead><tbody id="members"></tbody></table></div><p id="adminMsg" class="muted"></p></div>
-<div class="card"><h2>Badili jina la mfumo</h2><div class="grid"><input id="newBrand" placeholder="Jina jipya la mfumo"><button id="saveBrand">Hifadhi jina</button></div><p class="muted">Mabadiliko haya ni ya ukurasa huu tu kwa sasa.</p></div>
-</section>
-<section id="elders" class="page hidden"><div class="card"><h2>Portal ya Wazee wa Kanisa</h2><div class="tablewrap"><table><thead><tr><th>Jina</th><th>Simu</th><th>Email</th><th>Hali</th></tr></thead><tbody id="elderMembers"></tbody></table></div></div></section>
-<section id="deacons" class="page hidden"><div class="card"><h2>Portal ya Mashemasi</h2><div class="tablewrap"><table><thead><tr><th>Jina</th><th>Simu</th><th>Email</th><th>Hali</th></tr></thead><tbody id="deaconMembers"></tbody></table></div></div></section>
-<section id="member" class="page hidden"><div class="card"><h2>Taarifa zangu</h2><div id="myDetails"></div></div></section>
-</section>
-</div>
-<footer>EXCELLENT SDA CHURCH MEMBERS</footer>
-<script>
-// Weka Project URL na Publishable key za Supabase hapa.
-// Usitumie Secret key, service_role key au database password.
-const SUPABASE_URL = "https://vdshmttfvyegkpmsjyac.supabase.co";
-const SUPABASE_KEY = "sb_publishable__ESiJgUTcVyLWLbX3v8tPA_oOOOzmnv";
-
-const $ = id => document.getElementById(id);
-let db, currentUser=null, currentRole="member", allMembers=[];
-
-function msg(id,text){$(id).textContent=text}
-function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function statusName(s){return s==="approved"?"Imeidhinishwa":s==="rejected"?"Imekataliwa":"Inasubiri"}
-function roleName(r){return r==="elder"?"Mzee wa Kanisa":r==="deacon"?"Shemasi":"Mwanachama"}
-
-function init(){
- if(!window.supabase){msg("authMsg","Imeshindikana kupakia Supabase. Hakikisha intaneti ipo kisha fungua tena.");return}
- if(SUPABASE_URL.includes("WEKA_")||SUPABASE_KEY.includes("WEKA_")){
-  msg("authMsg","Kwanza weka Project URL na Publishable key za Supabase kwenye code.");
-  return;
- }
- db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
- db.auth.getSession().then(({data,error})=>{
-  if(error){msg("authMsg",error.message);return}
-  if(data.session) loadApp(data.session.user);
- });
-}
-
-async function signup(){
- const name=$("fullName").value.trim(),email=$("email").value.trim(),phone=$("phone").value.trim(),password=$("password").value,requestedRole=$("requestedRole").value;
- if(!name||!email||!phone||!password){msg("authMsg","Jaza jina, email, simu na password.");return}
- if(password.length<6){msg("authMsg","Password iwe na angalau herufi/namba 6.");return}
- msg("authMsg","Tunasajili akaunti yako...");
- const {data,error}=await db.auth.signUp({email,password,options:{data:{full_name:name,phone,requested_role:requestedRole}}});
- if(error){msg("authMsg",error.message);return}
- if(data.session){await loadApp(data.session.user)}
- else{msg("authMsg","Akaunti imetengenezwa. Angalia email yako uthibitishe akaunti, kisha ingia.")}
-}
-
-async function login(){
- const email=$("email").value.trim(),password=$("password").value;
- if(!email||!password){msg("authMsg","Weka email na password.");return}
- msg("authMsg","Tunaingia...");
- const {data,error}=await db.auth.signInWithPassword({email,password});
- if(error){msg("authMsg",error.message);return}
- await loadApp(data.user);
-}
-
-async function loadApp(user){
- currentUser=user;msg("authMsg","Tunafungua akaunti...");
- const {data:profile,error}=await db.from("profiles").select("*").eq("id",user.id).single();
- if(error){msg("authMsg","Imeshindikana kupata taarifa za akaunti: "+error.message);return}
- currentRole=profile.role||"member";
- if(currentRole==="member"){
-  const {data:existing,error:readError}=await db.from("members").select("id").eq("user_id",user.id).maybeSingle();
-  if(readError){msg("authMsg","Tatizo la kusoma usajili: "+readError.message);return}
-  if(!existing){
-   const {error:insertError}=await db.from("members").insert({user_id:user.id,full_name:profile.full_name||user.user_metadata?.full_name||"Mwanachama",phone:user.user_metadata?.phone||"",email:user.email,status:"pending",requested_role:user.user_metadata?.requested_role||"member"});
-   if(insertError){msg("authMsg","Tatizo la kuhifadhi usajili: "+insertError.message);return}
-  }
- }
- $("authArea").classList.add("hidden");$("appArea").classList.remove("hidden");
- $("welcome").textContent="Karibu, "+(profile.full_name||user.email);
- $("roleText").textContent="Aina ya akaunti: "+currentRole;
- document.querySelectorAll("[data-page]").forEach(b=>b.classList.add("hidden"));
- document.querySelector('[data-page="home"]').classList.remove("hidden");
- if(currentRole==="admin"){document.querySelector('[data-page="admin"]').classList.remove("hidden");await loadMembers()}
- else if(currentRole==="elder"){document.querySelector('[data-page="elders"]').classList.remove("hidden");await loadStaff("elderMembers")}
- else if(currentRole==="deacon"){document.querySelector('[data-page="deacons"]').classList.remove("hidden");await loadStaff("deaconMembers")}
- else{document.querySelector('[data-page="member"]').classList.remove("hidden");await loadMyDetails()}
- $("homeText").textContent="Umeingia kama "+currentRole+". Tumia sehemu yako ya mfumo.";
-}
-
-async function loadMembers(){
- const {data,error}=await db.from("members").select("*").order("created_at",{ascending:false});
- if(error){msg("adminMsg","Imeshindikana kupakia wanachama: "+error.message);return}
- allMembers=data||[];
- $("total").textContent=allMembers.length;
- $("pending").textContent=allMembers.filter(x=>x.status==="pending").length;
- $("approved").textContent=allMembers.filter(x=>x.status==="approved").length;
- renderMembers();
-}
-function renderMembers(){
- const q=$("search").value.toLowerCase();
- const list=allMembers.filter(x=>(x.full_name+" "+x.phone+" "+x.email).toLowerCase().includes(q));
- $("members").innerHTML=list.map(x=>`<tr><td>${esc(x.full_name)}</td><td>${esc(x.phone)}</td><td>${esc(x.email)}</td><td>${roleName(x.requested_role)}</td><td><span class="pill ${x.status==="approved"?"ok":""}">${statusName(x.status)}</span></td><td>${x.status==="approved"?"":`<button class="gold" data-approve="${esc(x.id)}">Idhinisha</button>`} <button class="danger" data-delete="${esc(x.id)}">Futa</button></td></tr>`).join("")||'<tr><td colspan="6">Hakuna wanachama.</td></tr>';
-}
-async function loadStaff(target){
- const {data,error}=await db.from("members").select("*").order("created_at",{ascending:false});
- if(error){$(target).innerHTML="<tr><td colspan='4'>Imeshindikana kupakia taarifa.</td></tr>";return}
- $(target).innerHTML=(data||[]).map(x=>`<tr><td>${esc(x.full_name)}</td><td>${esc(x.phone)}</td><td>${esc(x.email)}</td><td>${statusName(x.status)}</td></tr>`).join("")||'<tr><td colspan="4">Hakuna wanachama.</td></tr>';
-}
-async function loadMyDetails(){
- const {data,error}=await db.from("members").select("*").eq("user_id",currentUser.id).maybeSingle();
- if(error){$("myDetails").textContent=error.message;return}
- if(!data){$("myDetails").textContent="Taarifa zako bado hazijapatikana.";return}
- $("myDetails").innerHTML=`<p><b>Jina:</b> ${esc(data.full_name)}</p><p><b>Simu:</b> ${esc(data.phone)}</p><p><b>Email:</b> ${esc(data.email)}</p><p><b>Nafasi uliyoomba:</b> ${roleName(data.requested_role)}</p><p><b>Hali ya usajili:</b> <span class="pill ${data.status==="approved"?"ok":""}">${statusName(data.status)}</span></p>`;
-}
-async function approveMember(id){
- const {error}=await db.from("members").update({status:"approved"}).eq("id",id);
- if(error){msg("adminMsg",error.message);return}
- msg("adminMsg","Mwanachama ameidhinishwa.");await loadMembers();
-}
-async function deleteMember(id){
- if(!confirm("Una uhakika unataka kufuta rekodi hii?"))return;
- const {error}=await db.from("members").delete().eq("id",id);
- if(error){msg("adminMsg",error.message);return}
- msg("adminMsg","Rekodi imefutwa.");await loadMembers();
-}
-
-$("authForm").addEventListener("submit",e=>{e.preventDefault();if(db)login();else msg("authMsg","Weka kwanza Supabase URL na Publishable key kwenye code.")});
-$("signupBtn").onclick=()=>{if(db)signup();else msg("authMsg","Weka kwanza Supabase URL na Publishable key kwenye code.")};
-$("showPasswordBtn").onclick=()=>{const field=$("password"),button=$("showPasswordBtn");const showing=field.type==="password";field.type=showing?"text":"password";button.textContent=showing?"Hide":"Show";button.setAttribute("aria-pressed",String(showing));};
-$("resetBtn").onclick=async()=>{
- if(!db){msg("authMsg","Weka kwanza Supabase URL na Publishable key.");return}
- const email=$("email").value.trim();if(!email){msg("authMsg","Weka email yako kwanza.");return}
- const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});
- msg("authMsg",error?error.message:"Angalia email yako kwa maelekezo ya kubadili password.");
-};
-$("logoutBtn").onclick=async()=>{await db.auth.signOut();currentUser=null;$("appArea").classList.add("hidden");$("authArea").classList.remove("hidden");msg("authMsg","Umetoka kwenye akaunti.")};
-$("tabs").addEventListener("click",e=>{const b=e.target.closest("[data-page]");if(!b)return;document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));$(b.dataset.page).classList.remove("hidden");document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("active",t===b))});
-$("members").addEventListener("click",e=>{if(e.target.dataset.approve)approveMember(e.target.dataset.approve);if(e.target.dataset.delete)deleteMember(e.target.dataset.delete)});
-$("search").addEventListener("input",renderMembers);
-$("saveBrand").onclick=()=>{const v=$("newBrand").value.trim();if(v){$("brand").textContent=v;document.title=v;msg("adminMsg","Jina limebadilika kwenye ukurasa huu tu kwa sasa.")}};
-init();
-</script>
-</body>
-</html>
+<section id="authArea" class="auth-shell">
+ <div class="welcome-hero">
+  <img class="church-photo" src="data:image/jpeg;base64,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
