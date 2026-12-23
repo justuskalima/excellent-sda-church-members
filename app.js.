@@ -1,0 +1,367 @@
+
+/* EXCELLENT SDA CHURCH - client application
+   Browser uses ONLY the Supabase publishable/anon key.
+   Never place a service_role key here. */
+
+const SUPABASE_URL = "https://vdshmttfvyegkpmsjyac.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable__ESiJgUTcVyLWLbX3v8tPA_oOOOzmnv";
+
+const $ = (id) => document.getElementById(id);
+const state = { client: null, user: null, profile: null, role: "member", applications: [] };
+let authMode = "login";
+
+function setMessage(id, message, kind = "") {
+  const node = $(id);
+  if (!node) return;
+  node.textContent = message || "";
+  node.dataset.kind = kind;
+}
+
+function escapeHtml(value) {
+  return String(value ?? "").replace(/[&<>"']/g, (c) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  })[c]);
+}
+
+function roleLabel(role) {
+  return ({ admin: "Admin", elder: "Mzee wa Kanisa", deacon: "Shemasi", member: "Muumini" })[role] || "Muumini";
+}
+
+function statusLabel(status) {
+  return ({ pending: "Inasubiri idhini", approved: "Imeidhinishwa", rejected: "Imekataliwa" })[status] || "Haijulikani";
+}
+
+function showMode(mode) {
+  authMode = mode;
+  const registering = mode === "register";
+  $("nameField").classList.toggle("hidden", !registering);
+  $("phoneField").classList.toggle("hidden", !registering);
+  $("roleField").classList.toggle("hidden", !registering);
+  $("loginButton").classList.toggle("hidden", registering);
+  $("registerModeButton").classList.toggle("hidden", registering);
+  $("createAccountButton").classList.toggle("hidden", !registering);
+  $("backButton").classList.toggle("hidden", !registering);
+  $("forgotButton").classList.toggle("hidden", registering);
+  $("authTitle").textContent = registering ? "Jisajili kwenye mfumo" : "Ingia kwenye akaunti yako";
+  $("authSubtitle").textContent = registering
+    ? "Jaza taarifa zako sahihi. Admin atakagua nafasi uliyochagua."
+    : "Tumia barua pepe na password yako kuendelea.";
+  $("password").value = "";
+  setMessage("authMessage", "");
+}
+
+function showDashboardPanel(panelId) {
+  document.querySelectorAll(".panel").forEach((panel) => panel.classList.add("hidden"));
+  $(panelId).classList.remove("hidden");
+  document.querySelectorAll(".nav-tab").forEach((button) => {
+    button.classList.toggle("active", button.dataset.panel === panelId);
+  });
+}
+
+function showAuth(message = "") {
+  $("dashboardView").classList.add("hidden");
+  $("authView").classList.remove("hidden");
+  showMode("login");
+  setMessage("authMessage", message);
+}
+
+function showDashboard() {
+  $("authView").classList.add("hidden");
+  $("dashboardView").classList.remove("hidden");
+  $("welcomeTitle").textContent = `Karibu, ${state.profile.full_name || state.user.email}`;
+  $("roleLabel").textContent = `Nafasi iliyoidhinishwa: ${roleLabel(state.role)}`;
+  document.querySelectorAll(".nav-tab").forEach((b) => b.classList.add("hidden"));
+  document.querySelector('[data-panel="overview"]').classList.remove("hidden");
+  const target = ({ admin: "adminPanel", elder: "elderPanel", deacon: "deaconPanel", member: "memberPanel" })[state.role];
+  document.querySelector(`[data-panel="${target}"]`).classList.remove("hidden");
+  showDashboardPanel("overview");
+  $("overviewText").textContent = `Umeingia kama ${roleLabel(state.role)}. Mfumo umekuelekeza kulingana na ruhusa za akaunti yako.`;
+}
+
+async function getProfile(userId) {
+  const { data, error } = await state.client.from("profiles")
+    .select("id, full_name, role").eq("id", userId).single();
+  if (error) throw error;
+  return data;
+}
+
+async function ensureMemberApplication(user) {
+  const { data, error } = await state.client.from("members")
+    .select("id").eq("user_id", user.id).maybeSingle();
+  if (error) throw error;
+  if (data) return;
+  const metadata = user.user_metadata || {};
+  const { error: insertError } = await state.client.from("members").insert({
+    user_id: user.id,
+    full_name: metadata.full_name || "Muumini",
+    phone: metadata.phone || "",
+    email: user.email,
+    status: "pending",
+    requested_role: metadata.requested_role || "member"
+  });
+  if (insertError) throw insertError;
+}
+
+async function enterApp(user) {
+  state.user = user;
+  try {
+    state.profile = await getProfile(user.id);
+    state.role = state.profile.role || "member";
+    if (!["admin", "elder", "deacon", "member"].includes(state.role)) {
+      throw new Error("Nafasi ya akaunti haijatambuliwa. Wasiliana na Admin.");
+    }
+    if (state.role === "member") await ensureMemberApplication(user);
+    showDashboard();
+    if (state.role === "admin") await loadApplications();
+    if (state.role === "elder") await loadStaffDirectory("elderTable", "elderMessage", true);
+    if (state.role === "deacon") await loadStaffDirectory("deaconTable", "deaconMessage", false);
+    if (state.role === "member") await loadMyDetails();
+  } catch (error) {
+    setMessage("authMessage", `Imeshindikana kufungua akaunti: ${error.message}`, "error");
+  }
+}
+
+async function registerAccount() {
+  const fullName = $("fullName").value.trim();
+  const email = $("email").value.trim();
+  const phone = $("phone").value.trim();
+  const password = $("password").value;
+  const requestedRole = $("requestedRole").value;
+
+  if (!fullName || !email || !phone || !password) {
+    setMessage("authMessage", "Jaza jina kamili, email, simu na password.");
+    return;
+  }
+  if (password.length < 6) {
+    setMessage("authMessage", "Password iwe na angalau herufi au namba 6.");
+    return;
+  }
+
+  setMessage("authMessage", "Tunasajili akaunti...");
+  const { data, error } = await state.client.auth.signUp({
+    email, password,
+    options: { data: { full_name: fullName, phone, requested_role: requestedRole } }
+  });
+
+  if (error) {
+    setMessage("authMessage", error.message, "error");
+    return;
+  }
+  if (data.session && data.user) {
+    await enterApp(data.user);
+  } else {
+    setMessage("authMessage", "Usajili umepokelewa. Angalia email ikiwa uthibitisho umewezeshwa, kisha ingia.");
+  }
+}
+
+async function login() {
+  const email = $("email").value.trim();
+  const password = $("password").value;
+  if (!email || !password) {
+    setMessage("authMessage", "Weka email na password.");
+    return;
+  }
+  setMessage("authMessage", "Tunaingia kwenye akaunti...");
+  const { data, error } = await state.client.auth.signInWithPassword({ email, password });
+  if (error) {
+    setMessage("authMessage", error.message, "error");
+    return;
+  }
+  await enterApp(data.user);
+}
+
+async function loadApplications() {
+  const { data, error } = await state.client.from("members")
+    .select("id,user_id,full_name,phone,email,status,requested_role,created_at")
+    .order("created_at", { ascending: false });
+  if (error) {
+    setMessage("adminMessage", `Imeshindikana kupakia maombi: ${error.message}`, "error");
+    return;
+  }
+  state.applications = data || [];
+  $("allCount").textContent = state.applications.length;
+  $("pendingCount").textContent = state.applications.filter(x => x.status === "pending").length;
+  $("approvedCount").textContent = state.applications.filter(x => x.status === "approved").length;
+  renderApplications();
+}
+
+function renderApplications() {
+  const query = $("memberSearch").value.trim().toLowerCase();
+  const rows = state.applications.filter(x =>
+    `${x.full_name || ""} ${x.phone || ""} ${x.email || ""}`.toLowerCase().includes(query)
+  );
+
+  $("applicationsTable").innerHTML = rows.map(x => {
+    const action = x.status === "pending"
+      ? `<button type="button" data-approve="${escapeHtml(x.id)}">Idhinisha</button><button type="button" data-reject="${escapeHtml(x.id)}">Kataa</button>`
+      : `<span class="status ${x.status}">${statusLabel(x.status)}</span>`;
+    return `<tr><td>${escapeHtml(x.full_name)}</td><td>${escapeHtml(x.phone)}</td><td>${escapeHtml(x.email)}</td><td>${roleLabel(x.requested_role)}</td><td><span class="status ${x.status}">${statusLabel(x.status)}</span></td><td>${action}</td></tr>`;
+  }).join("") || '<tr><td colspan="6">Hakuna maombi yaliyopatikana.</td></tr>';
+}
+
+async function approveApplication(id) {
+  const application = state.applications.find(x => String(x.id) === String(id));
+  if (!application) return;
+  const approvedRole = ["member", "elder", "deacon"].includes(application.requested_role)
+    ? application.requested_role : "member";
+  if (!window.confirm(`Idhinisha ${application.full_name} kama ${roleLabel(approvedRole)}?`)) return;
+
+  setMessage("adminMessage", "Tunaidhinisha...");
+  const { error: profileError } = await state.client.from("profiles")
+    .update({ role: approvedRole }).eq("id", application.user_id);
+  if (profileError) {
+    setMessage("adminMessage", `Imeshindikana kuweka nafasi: ${profileError.message}`, "error");
+    return;
+  }
+  const { error: memberError } = await state.client.from("members")
+    .update({ status: "approved" }).eq("id", application.id);
+  if (memberError) {
+    setMessage("adminMessage", `Nafasi imebadilishwa lakini hali haikuhifadhiwa: ${memberError.message}`, "error");
+    return;
+  }
+  setMessage("adminMessage", `${application.full_name} ameidhinishwa kama ${roleLabel(approvedRole)}.`);
+  await loadApplications();
+}
+
+async function rejectApplication(id) {
+  if (!window.confirm("Unataka kukataa ombi hili la usajili?")) return;
+  const { error } = await state.client.from("members")
+    .update({ status: "rejected" }).eq("id", id);
+  if (error) {
+    setMessage("adminMessage", error.message, "error");
+    return;
+  }
+  setMessage("adminMessage", "Ombi limekataliwa.");
+  await loadApplications();
+}
+
+async function loadStaffDirectory(tableId, messageId, withCounts) {
+  const { data, error } = await state.client.from("members")
+    .select("full_name,phone,email,status,requested_role")
+    .eq("status", "approved").order("full_name");
+  if (error) {
+    setMessage(messageId, `Imeshindikana kupakia orodha: ${error.message}`, "error");
+    return;
+  }
+  const rows = data || [];
+  $(tableId).innerHTML = rows.map(x =>
+    `<tr><td>${escapeHtml(x.full_name)}</td><td>${escapeHtml(x.phone)}</td><td>${escapeHtml(x.email)}</td><td>${roleLabel(x.requested_role)}</td><td><span class="status approved">Imeidhinishwa</span></td></tr>`
+  ).join("") || '<tr><td colspan="5">Hakuna taarifa za waumini zilizoidhinishwa.</td></tr>';
+
+  if (withCounts) {
+    $("elderTotal").textContent = rows.filter(x => x.requested_role === "elder").length;
+    $("deaconTotal").textContent = rows.filter(x => x.requested_role === "deacon").length;
+    $("memberTotal").textContent = rows.filter(x => x.requested_role === "member").length;
+  }
+}
+
+async function loadMyDetails() {
+  const { data, error } = await state.client.from("members")
+    .select("full_name,phone,email,status,requested_role")
+    .eq("user_id", state.user.id).maybeSingle();
+  if (error) {
+    setMessage("memberMessage", error.message, "error");
+    return;
+  }
+  if (!data) {
+    $("myDetails").textContent = "Taarifa zako bado hazijapatikana.";
+    return;
+  }
+  $("myDetails").innerHTML = `
+    <p><b>Jina:</b> ${escapeHtml(data.full_name)}</p>
+    <p><b>Simu:</b> ${escapeHtml(data.phone)}</p>
+    <p><b>Email:</b> ${escapeHtml(data.email)}</p>
+    <p><b>Nafasi uliyochagua:</b> ${roleLabel(data.requested_role)}</p>
+    <p><b>Hali ya usajili:</b> <span class="status ${data.status}">${statusLabel(data.status)}</span></p>`;
+}
+
+async function logout() {
+  const { error } = await state.client.auth.signOut();
+  if (error) {
+    setMessage("authMessage", error.message, "error");
+    return;
+  }
+  state.user = null;
+  state.profile = null;
+  state.role = "member";
+  showAuth("Umetoka kwenye akaunti.");
+}
+
+async function resetPassword() {
+  const email = $("email").value.trim();
+  if (!email) {
+    setMessage("authMessage", "Weka email yako kwanza, kisha bonyeza Umesahau password.");
+    return;
+  }
+  const { error } = await state.client.auth.resetPasswordForEmail(email, {
+    redirectTo: `${location.origin}${location.pathname}`
+  });
+  setMessage("authMessage", error ? error.message : "Angalia email yako kwa maelekezo ya kubadili password.");
+}
+
+function bindEvents() {
+  $("menuButton").addEventListener("click", () => {
+    const menu = $("topMenu");
+    const isOpening = menu.classList.contains("hidden");
+    menu.classList.toggle("hidden", !isOpening);
+    $("menuButton").setAttribute("aria-expanded", String(isOpening));
+  });
+
+  $("registerModeButton").addEventListener("click", () => showMode("register"));
+  $("backButton").addEventListener("click", () => showMode("login"));
+
+  $("authForm").addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (authMode === "login") await login();
+  });
+
+  $("createAccountButton").addEventListener("click", registerAccount);
+
+  $("togglePassword").addEventListener("click", () => {
+    const input = $("password");
+    const visible = input.type === "password";
+    input.type = visible ? "text" : "password";
+    $("togglePassword").textContent = visible ? "Ficha" : "Onyesha";
+  });
+
+  $("forgotButton").addEventListener("click", resetPassword);
+  $("logoutButton").addEventListener("click", logout);
+
+  $("dashboardNav").addEventListener("click", (event) => {
+    const button = event.target.closest("[data-panel]");
+    if (button && !button.classList.contains("hidden")) showDashboardPanel(button.dataset.panel);
+  });
+
+  $("memberSearch").addEventListener("input", renderApplications);
+
+  $("applicationsTable").addEventListener("click", (event) => {
+    const approve = event.target.closest("[data-approve]");
+    const reject = event.target.closest("[data-reject]");
+    if (approve) approveApplication(approve.dataset.approve);
+    if (reject) rejectApplication(reject.dataset.reject);
+  });
+
+  document.addEventListener("click", (event) => {
+    if (!event.target.closest(".topbar")) {
+      $("topMenu").classList.add("hidden");
+      $("menuButton").setAttribute("aria-expanded", "false");
+    }
+  });
+}
+
+async function start() {
+  bindEvents();
+  if (!window.supabase) {
+    setMessage("authMessage", "Huduma ya kuunganisha mfumo haijapakia. Hakikisha intaneti ipo.");
+    return;
+  }
+  state.client = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+  const { data, error } = await state.client.auth.getSession();
+  if (error) {
+    setMessage("authMessage", error.message, "error");
+    return;
+  }
+  if (data.session?.user) await enterApp(data.session.user);
+}
+
+document.addEventListener("DOMContentLoaded", start);
