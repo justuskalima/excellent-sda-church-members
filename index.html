@@ -1,25 +1,140 @@
 <!doctype html>
 <html lang="sw">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#071a35">
-<title>EXCELLENT SDA CHURCH MEMBERS</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<style>
-:root{--navy:#071a35;--blue:#0759b7;--sky:#38a9ff;--gold:#e7bd63;--ink:#14263c;--muted:#64748b;--bg:#f3f7fc;--white:#fff;--line:#dce6f0}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px/1.5 system-ui,-apple-system,Segoe UI,Arial;color:var(--ink)}
-button,input,select{font:inherit}button{cursor:pointer;border:0}
-.topbar{min-height:76px;background:linear-gradient(110deg,#06142c,#0a2a55);color:#fff;padding:12px clamp(14px,4vw,34px);display:flex;align-items:center;justify-content:space-between;gap:12px;position:relative;z-index:5;box-shadow:0 5px 22px #00152b25}
-.brandline{display:flex;align-items:center;gap:12px;min-width:0}.brand-mark{width:48px;height:48px;border-radius:50%;object-fit:cover;background:#fff;box-shadow:0 0 15px #37aaff75}.brandline h1{font-size:clamp(16px,3vw,22px);line-height:1.2;margin:0}.brandline p{font-size:10px;letter-spacing:2.2px;margin:4px 0 0;color:#c8d9ef}
-.menu-holder{position:relative}.menu-btn{width:48px;height:48px;border-radius:14px;background:#173b68;color:#fff;border:1px solid #4d78a5;font-size:25px;line-height:1}.portal-menu{position:absolute;right:0;top:56px;width:min(260px,85vw);padding:8px;background:#fff;border:1px solid var(--line);border-radius:15px;box-shadow:0 15px 40px #06142c35}.portal-menu button{display:block;width:100%;text-align:left;padding:12px;border-radius:9px;background:#fff;color:var(--ink);font-weight:650}.portal-menu button:hover{background:#edf5ff}.hidden{display:none!important}
-main{max-width:1120px;margin:0 auto;padding:22px 16px 44px}.hero{position:relative;overflow:hidden;border-radius:24px;background:#061a36;min-height:310px;display:grid;place-items:center;box-shadow:0 16px 36px #0b2a4b22}.hero-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.53}.hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,#06152be8,#06152b7a 55%,#06152b35)}.hero-content{position:relative;z-index:1;width:100%;padding:30px clamp(20px,6vw,64px);color:#fff;display:flex;align-items:center;gap:25px}.hero-logo{width:clamp(115px,18vw,185px);height:clamp(115px,18vw,185px);object-fit:contain;border-radius:18px;background:#000;box-shadow:0 8px 32px #0006}.hero-copy{max-width:600px}.eyebrow{color:#b8dcff;letter-spacing:2.5px;font-size:11px;font-weight:750}.hero h2{font-size:clamp(25px,4.5vw,43px);line-height:1.1;margin:9px 0}.hero p{color:#e0ebf8;margin:0 0 20px}.auth-card{max-width:650px;margin:-22px auto 0;position:relative;z-index:2;background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 18px 45px #0c2a4a18}.auth-card h2{margin:0 0 5px;font-size:23px}.muted{color:var(--muted);font-size:13px}.notice{padding:11px 13px;border-radius:10px;background:#fff8e8;border-left:4px solid var(--gold);font-size:13px;margin:14px 0}
-form{display:grid;gap:13px}.field label{display:block;font-size:13px;font-weight:700;margin-bottom:5px;color:#34465b}.field input,.field select,.search{width:100%;padding:12px 13px;border:1px solid #cbd8e5;border-radius:10px;background:#fff;color:var(--ink);min-height:46px}.field input:focus,.field select:focus{outline:3px solid #b7dcff;border-color:#3789d4}.password-wrap{display:flex;gap:8px}.password-wrap input{flex:1;min-width:0}.show-pass{padding:0 15px;border-radius:10px;background:#eaf3fc;color:#0b4e91;font-weight:750}.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:3px}.primary,.gold,.secondary,.danger{padding:12px 16px;border-radius:11px;font-weight:750;min-height:47px}.primary{background:linear-gradient(110deg,#0759b7,#1686dc);color:#fff}.gold{background:var(--gold);color:#15263b}.secondary{background:#eaf1f8;color:#12395e}.danger{background:#a8323c;color:#fff}.auth-secondary{width:100%;margin-top:10px}.message{min-height:20px;margin:12px 0 0;font-size:13px;color:#37516a}.page-shell{margin-top:20px}.welcome-card,.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px;box-shadow:0 5px 20px #0c2a4a08}.welcome-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}.tab{background:#e8f0f8;color:#12395e;padding:10px 14px;border-radius:10px;font-weight:700}.tab.active{background:var(--navy);color:#fff}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stat{background:#edf5fc;padding:14px;border-radius:12px}.stat b{display:block;font-size:25px;color:#0759a8}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:580px}th,td{text-align:left;padding:10px;border-bottom:1px solid #e5edf4;font-size:13px}th{color:#5d7186}.pill{display:inline-block;padding:4px 9px;border-radius:30px;background:#fff1d4;color:#75521a;font-size:12px}.ok{background:#e1f5e8;color:#20613b}.section-title{margin:0 0 12px;font-size:19px}.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}.info-tile{padding:14px;border-radius:12px;background:#f0f6fc}.info-tile b{display:block;color:#12395e}.inventory-empty{padding:14px;background:#f8fafc;border:1px dashed #b9c8d8;border-radius:12px;color:#52677c}
-footer{text-align:center;color:#75869a;padding:24px;font-size:12px}
-@media(max-width:650px){main{padding:14px 12px 32px}.hero{min-height:365px}.hero-content{flex-direction:column;text-align:center;gap:12px;padding:24px 16px}.hero-logo{width:112px;height:112px}.hero h2{font-size:27px}.auth-card{padding:17px;margin:-18px 4px 0}.actions{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.brandline p{letter-spacing:1.3px;font-size:9px}.brand-mark{width:42px;height:42px}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071a35">
+  <title>EXCELLENT SDA CHURCH | Mfumo wa Waumini</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="app.js"></script>
 </head>
 <body>
-<header class="topbar">
- <div class="brandline">
-  <img class="brand-mark" alt="EXCELLENT SDA CHURCH logo" src="data:image/png;base64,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
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="Excellent SDA Church mwanzo">
+      <img src="excellent-sda-logo.png" alt="Logo ya Excellent SDA Church">
+      <span><strong>EXCELLENT SDA CHURCH</strong><small>MFUMO WA USIMAMIZI WA WAUMINI</small></span>
+    </a>
+    <button id="menuButton" class="menu-button" type="button" aria-label="Fungua menyu" aria-expanded="false">⋮</button>
+    <nav id="topMenu" class="top-menu hidden">
+      <a href="#about">Kuhusu mfumo</a>
+      <a href="#help">Msaada</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="authView">
+      <section class="hero">
+        <img class="hero-photo" src="church-building.jpg" alt="Jengo la kanisa la Excellent SDA Church">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+          <img class="hero-logo" src="excellent-sda-logo.png" alt="Nembo ya Excellent SDA Church">
+          <div>
+            <p class="eyebrow">KARIBU EXCELLENT SDA CHURCH</p>
+            <h1>Umoja, huduma na ukuaji wa kanisa.</h1>
+            <p class="hero-subtitle">Mfumo wa usajili na usimamizi wa waumini.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="auth-card" aria-labelledby="authTitle">
+        <div class="auth-heading">
+          <p class="eyebrow dark">KARIBU</p>
+          <h2 id="authTitle">Ingia kwenye akaunti yako</h2>
+          <p id="authSubtitle" class="muted">Tumia barua pepe na password yako kuendelea.</p>
+        </div>
+        <div class="notice">Usajili mpya hukaguliwa na Admin. Nafasi ya Mzee au Shemasi itatumika baada ya kuthibitishwa na kuidhinishwa.</div>
+
+        <form id="authForm" novalidate>
+          <div id="nameField" class="field hidden">
+            <label for="fullName">Jina kamili</label>
+            <input id="fullName" name="fullName" type="text" autocomplete="name" maxlength="100" placeholder="Andika jina lako kamili">
+          </div>
+          <div class="field">
+            <label for="email">Barua pepe</label>
+            <input id="email" name="email" type="email" autocomplete="email" required placeholder="mfano@email.com">
+          </div>
+          <div id="phoneField" class="field hidden">
+            <label for="phone">Namba ya simu</label>
+            <input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="25" placeholder="Andika namba ya simu">
+          </div>
+          <div id="roleField" class="field hidden">
+            <label for="requestedRole">Nafasi uliyonayo kanisani</label>
+            <select id="requestedRole" name="requestedRole">
+              <option value="member">Muumini</option>
+              <option value="elder">Mzee wa Kanisa</option>
+              <option value="deacon">Shemasi</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="password">Password</label>
+            <div class="password-row">
+              <input id="password" name="password" type="password" autocomplete="current-password" minlength="6" required placeholder="Password yako">
+              <button id="togglePassword" class="show-button" type="button">Onyesha</button>
+            </div>
+          </div>
+          <button id="loginButton" class="button primary full" type="submit">LOGIN</button>
+          <button id="registerModeButton" class="button gold full" type="button">JISAJILI</button>
+          <button id="createAccountButton" class="button gold full hidden" type="button">TENGENEZA AKAUNTI</button>
+          <button id="backButton" class="button soft full hidden" type="button">RUDI KWENYE LOGIN</button>
+        </form>
+        <button id="forgotButton" class="button soft full forgot" type="button">Umesahau password?</button>
+        <p id="authMessage" class="message" role="status" aria-live="polite"></p>
+      </section>
+    </section>
+
+    <section id="dashboardView" class="hidden">
+      <section class="dashboard-header">
+        <div><p class="eyebrow dark">AKAUNTI YAKO</p><h1 id="welcomeTitle">Karibu</h1><p id="roleLabel" class="muted"></p></div>
+        <button id="logoutButton" class="button outline" type="button">Toka</button>
+      </section>
+
+      <nav id="dashboardNav" class="dashboard-nav" aria-label="Sehemu za mfumo">
+        <button class="nav-tab active" data-panel="overview" type="button">Muhtasari</button>
+        <button class="nav-tab hidden" data-panel="adminPanel" type="button">Usimamizi</button>
+        <button class="nav-tab hidden" data-panel="elderPanel" type="button">Wazee</button>
+        <button class="nav-tab hidden" data-panel="deaconPanel" type="button">Mashemasi</button>
+        <button class="nav-tab hidden" data-panel="memberPanel" type="button">Taarifa zangu</button>
+      </nav>
+
+      <section id="overview" class="panel">
+        <div class="surface"><h2>Karibu kwenye mfumo wa Excellent SDA Church</h2><p id="overviewText" class="muted">Taarifa za akaunti yako zitaonekana hapa.</p></div>
+      </section>
+
+      <section id="adminPanel" class="panel hidden">
+        <div class="surface">
+          <h2>Usimamizi wa waumini</h2>
+          <div class="stats">
+            <article><strong id="allCount">0</strong><span>Maombi yote</span></article>
+            <article><strong id="pendingCount">0</strong><span>Yanasubiri idhini</span></article>
+            <article><strong id="approvedCount">0</strong><span>Yameidhinishwa</span></article>
+          </div>
+        </div>
+        <div class="surface">
+          <div class="section-heading"><h2>Maombi ya usajili</h2><input id="memberSearch" class="search" type="search" placeholder="Tafuta jina, simu au email"></div>
+          <div class="table-scroll"><table><thead><tr><th>Jina</th><th>Simu</th><th>Email</th><th>Nafasi iliyoombwa</th><th>Hali</th><th>Kitendo</th></tr></thead><tbody id="applicationsTable"></tbody></table></div>
+          <p id="adminMessage" class="message" role="status"></p>
+        </div>
+      </section>
+
+      <section id="elderPanel" class="panel hidden">
+        <div class="surface"><h2>Portal ya Wazee wa Kanisa</h2><p class="muted">Taarifa za viongozi na waumini zilizoidhinishwa.</p><div class="stats"><article><strong id="elderTotal">0</strong><span>Wazee</span></article><article><strong id="deaconTotal">0</strong><span>Mashemasi</span></article><article><strong id="memberTotal">0</strong><span>Waumini</span></article></div></div>
+        <div class="surface"><h2>Orodha ya waumini</h2><div class="table-scroll"><table><thead><tr><th>Jina</th><th>Simu</th><th>Email</th><th>Nafasi</th><th>Hali</th></tr></thead><tbody id="elderTable"></tbody></table></div><p id="elderMessage" class="message"></p></div>
+      </section>
+
+      <section id="deaconPanel" class="panel hidden">
+        <div class="surface"><h2>Portal ya Mashemasi</h2><p class="muted">Taarifa za huduma na usimamizi wa vifaa vya kanisa.</p><div class="feature-grid"><article><h3>Vifaa vya kanisa</h3><p>Sehemu ya kumbukumbu za vifaa, idadi na hali yake.</p></article><article><h3>Maandalizi ya ibada</h3><p>Sehemu ya kuratibu mahitaji ya huduma za kanisa.</p></article><article><h3>Huduma kwa waumini</h3><p>Sehemu ya taarifa za huduma na ushirikiano.</p></article></div></div>
+        <div class="surface"><h2>Orodha ya waumini</h2><div class="table-scroll"><table><thead><tr><th>Jina</th><th>Simu</th><th>Email</th><th>Nafasi</th><th>Hali</th></tr></thead><tbody id="deaconTable"></tbody></table></div><p id="deaconMessage" class="message"></p></div>
+      </section>
+
+      <section id="memberPanel" class="panel hidden">
+        <div class="surface"><h2>Taarifa zangu</h2><div id="myDetails" class="details"></div><p id="memberMessage" class="message"></p></div>
+      </section>
+    </section>
+
+    <section id="about" class="bottom-note"><h2>EXCELLENT SDA CHURCH</h2><p>Ushirikiano katika huduma na usimamizi wa kanisa.</p></section>
+    <section id="help" class="bottom-note"><h2>Msaada</h2><p>Ikiwa una tatizo la kuingia, wasiliana na Admin wa mfumo.</p></section>
+  </main>
+  <footer>© EXCELLENT SDA CHURCH · MFUMO WA USIMAMIZI WA WAUMINI</footer>
+</body>
+</html>
